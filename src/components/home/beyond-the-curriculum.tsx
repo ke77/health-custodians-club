@@ -21,31 +21,31 @@ const skills: Skill[] = [
     title: 'Communication',
     Icon: Megaphone,
     description:
-      'Explaining diagnoses, risks and prevention in language people actually use.',
+      'Building effective communication skills for clear and confident health education.',
   },
   {
     title: 'Leadership',
     Icon: Compass,
     description:
-      'Running teams, chairing meetings and taking responsibility well.',
+      'Developing leadership skills, confidence, and the ability to lead teams effectively.',
   },
   {
     title: 'Local languages',
     Icon: Languages,
     description:
-      'Serving patients in Twi, Ga, Ewe, Dagbani and the languages they speak.',
+      'Learning local languages and health-related expressions to communicate effectively with communities.',
   },
   {
     title: 'Research methods',
     Icon: Microscope,
     description:
-      'Framing a question, gathering evidence, drawing honest conclusions.',
+      'Practical training in research design, data collection, analysis, and interpretation.',
   },
   {
     title: 'Disease studies',
     Icon: Stethoscope,
     description:
-      'Deeper reading on the conditions members meet in community work.',
+      'Understanding prevalent diseases across Ghana and exploring ways to reduce their burden.',
   },
   {
     title: 'Mentorship',
@@ -64,7 +64,7 @@ export function BeyondTheCurriculum() {
             Beyond the curriculum
           </h2>
           <p className='mt-6 md:mt-8 max-w-[var(--container-prose)] font-body text-base md:text-md text-ink/70'>
-            A health degree teaches the science, but rarely teaches you how to lead a team, design a small study, or explain a diagnosis in Twi. That is where we come in.
+            A health degree teaches the science; HCC equips you with the leadership, research, and communication skills to turn that knowledge into meaningful community impact.
           </p>
         </Reveal>
 

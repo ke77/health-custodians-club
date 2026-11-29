@@ -121,7 +121,8 @@ export const heardAboutOptions = [
   'Other',
 ] as const
 
-export const minimumCgpa = 2.8
+export const minimumCgpa = 2.5;
+export const minimumCwa = 60;
 
 /*
   one grade field takes either scale, told apart by size: up to 4.00 is a CGPA, 10 to 100 is a CWA

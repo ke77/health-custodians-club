@@ -12,35 +12,22 @@ export function AboutIntro() {
         <div className='container-site pt-3 md:pt-14'>
           <Reveal className='grid gap-10 lg:grid-cols-2 lg:gap-16'>
             <h1 className='heading-section text-ink'>
-              Health knowledge that reaches people before illness does.
+              How do we, as health science students, impact lives?
             </h1>
 
             {/* top padding lines the lead up with the heading's first line */}
             <div className='flex flex-col gap-5 lg:pt-3'>
               <p className='font-body text-md md:text-lg font-semibold text-ink leading-[1.5]'>
-                Most health problems are not sudden. They begin as small habits
-                that no one explained.
+                We have come to the realisation that most of the things we are taught in class are ultimately impact-oriented. The knowledge we acquire is not meant to remain within the four walls of the lecture hall or laboratory; it is meant to make a difference in people&apos;s lives.
               </p>
               <p className='font-body text-base md:text-md text-ink/70 leading-[1.7]'>
-                A thirteen-year-old swaps water for sugary drinks, unaware of what
-                it does to the kidneys. Someone who closes from work at seven and
-                eats a heavy meal at eight has no idea the habit can lead to type 2
-                diabetes. Traders in open-air markets cough and sneeze through the
-                day without knowing the smoke and dust around them are to blame.
-                People often sense that something is unhealthy, but not how much,
-                or how often, it raises their risk.
+                 If we can use the little knowledge we have as students to help people prevent diseases, adopt healthier lifestyles, and make informed health decisions, then imagine how many lives we could save if proper initiatives were put in place to educate communities on healthy living.
               </p>
               <p className='font-body text-base md:text-md text-ink/70 leading-[1.7]'>
-                Language widens the gap. Some people treat themselves rather than
-                face a hospital they struggle to speak to. Others reach the
-                consulting room and cannot describe what they feel.
+                 This is exactly what the Health Custodians Club stands for: transforming the knowledge we acquire into meaningful action, promoting health awareness, preventing diseases, and making a positive impact on lives.
               </p>
               <p className='font-body text-base md:text-md text-ink/70 leading-[1.7]'>
-                Health Custodians Club brings together students from across the
-                health sciences to close that gap through training, research and
-                sensitisation. When people understand their risks early, illness
-                is prevented or caught sooner, and they seek care knowing what to
-                say.
+                Because health education is not just about acquiring knowledge; it is about using that knowledge to save lives.
               </p>
             </div>
           </Reveal>

@@ -16,7 +16,7 @@ export const programmeOf = (a: Pick<Application, 'programme' | 'programme_other'
 
 export function gradeOf(a: Pick<Application, 'cgpa' | 'cwa'>) {
   if (a.cgpa !== null) return { scale: 'CGPA', value: Number(a.cgpa).toFixed(2) }
-  if (a.cwa !== null) return { scale: 'CWA', value: String(Number(a.cwa)) }
+  if (a.cwa !== null) return { scale: 'CWA', value: Number(a.cwa).toFixed(2) }
   return { scale: 'CGPA', value: '' }
 }
 

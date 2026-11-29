@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ApplicationFormLoader } from '@/components/membership/apply/application-form-loader'
 import { ClosedState } from '@/components/membership/apply/closed-state'
-import { minimumCgpa } from '@/lib/config/application'
+import { minimumCgpa, minimumCwa } from '@/lib/config/application'
 import { getSettings } from '@/lib/data/settings'
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export default async function ApplyPage() {
                 </p>
                 <p className='font-body text-small md:text-base text-muted'>
                   For tertiary students in the health sciences, Level 200 and above, with a CGPA of at least{' '}
-                  {minimumCgpa.toFixed(2)} (or a CWA, where your institution uses one).{' '}
+                  {minimumCgpa.toFixed(2)} (or a {minimumCwa.toFixed(2)} CWA, where your institution uses one).{' '}
                   <Link
                     href='/membership#eligibility'
                     className='font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink'

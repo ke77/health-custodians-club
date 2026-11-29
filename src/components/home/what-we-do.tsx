@@ -11,10 +11,7 @@ export function WhatWeDo() {
             We make health knowledge simple enough to use.
           </h2>
           <p className='mt-8 max-w-[var(--container-prose)] font-body text-body text-muted'>
-            Health Custodians Club trains students from across the health
-            sciences in communication, leadership, languages and research; skills rarely found in our curriculum. Members use them to study the
-            health problems around them and to explain health plainly, in the
-            languages people speak, in schools, markets and rural communities.
+            Health Custodians Club equips health science students with practical skills in communication, leadership, languages and research. We empower members to understand community health challenges and promote health education in simple terms across schools, markets, and rural communities.
           </p>
           <div className='mt-8 md:mt-10'>
             <Button href='#' variant='link' arrow>

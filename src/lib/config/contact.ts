@@ -17,7 +17,7 @@ export const clubEmails = {
   info: 'info@healthcustodiansclub.com',
 } as const
 
-export type SocialPlatform = 'instagram' | 'facebook' | 'linkedin' | 'whatsapp'
+export type SocialPlatform = 'instagram' | 'facebook' | 'linkedin' | 'whatsapp' | 'X'
 export type SocialLink = { platform: SocialPlatform; href: string }
 
 export const contactDetails: {
@@ -29,14 +29,16 @@ export const contactDetails: {
   socials: SocialLink[]
 } = {
   email: clubEmails.contact,
+
   // location: null,
   phones: [],
   whatsapp: [],
   socials: [
-    { platform: 'instagram', href: '#' },
-    { platform: 'facebook', href: '#' },
+    { platform: 'instagram', href: 'https://www.instagram.com/healthcustodians?bqrl=MWlreGd0dWt1aDhyMw==' },
+    { platform: 'facebook', href: 'https://www.facebook.com/profile.php?id=61595860658083' },
     { platform: 'linkedin', href: '#' },
-    { platform: 'whatsapp', href: '#' },
+    { platform: 'whatsapp', href: 'https://wa.me/233505721488' },
+    { platform: 'X', href: 'https://x.com/HealthCustclub' },
   ],
 }
 

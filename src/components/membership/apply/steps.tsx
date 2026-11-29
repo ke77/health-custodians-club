@@ -18,6 +18,7 @@ import {
   levels,
   gradeScaleOf,
   minimumCgpa,
+  minimumCwa,
   proficiencies,
   programmes,
   regionNames,
@@ -147,7 +148,7 @@ export function AcademicStep() {
       <Input
         id='grade'
         label='CGPA / CWA'
-        hint={`Whichever your institution uses: a CGPA out of 4.00 (minimum ${minimumCgpa.toFixed(2)}), or a CWA out of 100.`}
+        hint={`Whichever your institution uses: a CGPA out of 4.00 (minimum ${minimumCgpa.toFixed(2)}), or a (minimum ${minimumCwa.toFixed(2)}) CWA out of 100.`}
         inputMode='decimal'
         error={err('grade')}
         {...reg('grade')}

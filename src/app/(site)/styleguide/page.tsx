@@ -160,9 +160,9 @@ export default function StyleguidePage() {
           <Input
             id='sg-cgpa'
             label='Current CGPA'
-            hint='Minimum 2.80 on a 4.00 scale.'
+            hint='Minimum 2.50 on a 4.00 scale.'
             defaultValue='1.9'
-            error='CGPA must be at least 2.80.'
+            error='CGPA must be at least 2.50.'
           />
           <Select
             id='sg-level'
@@ -226,7 +226,7 @@ export default function StyleguidePage() {
               {
                 question: 'Who can apply?',
                 answer:
-                  'Tertiary students in the health sciences at Level 200 and above, with a minimum CGPA of 2.80.',
+                  'Tertiary students in the health sciences at Level 200 and above, with a minimum CGPA of 2.50.',
               },
               {
                 question: 'What is the time commitment?',

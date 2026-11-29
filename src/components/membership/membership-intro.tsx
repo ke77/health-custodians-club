@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/buttons'
 import { Reveal } from '@/components/ui/reveal'
-import { minimumCgpa, programmes } from '@/lib/config/application'
+import { minimumCgpa, minimumCwa, programmes } from '@/lib/config/application'
 
 const listed = programmes.filter((p) => p !== 'Other health-related')
 
@@ -28,7 +28,7 @@ export function MembershipIntro() {
           <div className='mt-4 md:mt-3 flex flex-col gap-4 font-body text-base md:text-xl text-ink/80 leading-[1.7]'>
             <p>
               Membership is open to tertiary students in the health sciences who are in Level 200 or above, with a
-              CGPA of at least {minimumCgpa.toFixed(2)} on a 4.00 scale, or a CWA if your institution uses one.
+              CGPA of at least {minimumCgpa.toFixed(2)} on a 4.00 scale, or a {minimumCwa.toFixed(2)} CWA if your institution uses one.
             </p>
             <p>
               Health professionals cannot apply for membership at this stage, but are welcome as mentors and

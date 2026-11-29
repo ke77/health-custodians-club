@@ -31,7 +31,7 @@ const columns: [string, (a: ApplicationRow) => string | number | null][] = [
   ['Programme', (a) => programmeOf(a)],
   ['Student ID', (a) => a.student_id],
   ['CGPA', (a) => (a.cgpa === null ? '' : Number(a.cgpa).toFixed(2))],
-  ['CWA', (a) => (a.cwa === null ? '' : Number(a.cwa))],
+  ['CWA', (a) => (a.cwa === null ? '' : Number(a.cwa).toFixed(2))],
   ['Home region', (a) => a.home_region],
   ['Current region', (a) => a.current_region],
   ['Languages', (a) => languagesOf(a)],

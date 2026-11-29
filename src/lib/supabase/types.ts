@@ -51,6 +51,7 @@ export type Database = {
           answer_motivation: string
           answer_skills: string
           cgpa: number | null
+  
           cohort: string
           committed: boolean
           consent_at: string

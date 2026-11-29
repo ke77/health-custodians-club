@@ -1,4 +1,4 @@
-import { Image as ImageIcon } from 'lucide-react'
+import Image from 'next/image'
 import { Reveal } from '@/components/ui/reveal'
 
 /*
@@ -41,11 +41,14 @@ export function WhereWeWork() {
     <section id='where-we-work' className='bg-paper'>
       <div className='container-site py-28 sm:py-42'>
         <div className='grid gap-14 lg:grid-cols-2 lg:items-center md:gap-20'>
-          <Reveal className='order-first md:order-last relative flex aspect-[2/2] flex-col items-center justify-center gap-3 rounded-md lg:order-first'>
-            <ImageIcon className='size-10 text-muted' aria-hidden />
-            <span className='font-mono text-label uppercase text-muted'>
-              Photo to come
-            </span>
+          <Reveal className='order-first md:order-last relative aspect-[3/2] overflow-hidden rounded-md lg:order-first'>
+            <Image
+              src='/outreach-image.jpg'
+              alt='People at an outdoor market'
+              fill
+              sizes='(min-width: 1024px) 40vw, 88vw'
+              className='object-cover'
+            />
           </Reveal>
 
           <Reveal index={1} className='flex flex-col gap-y-2 md:gap-y-4 items-start'>

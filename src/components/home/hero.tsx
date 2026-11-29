@@ -1,19 +1,18 @@
 import { Button } from '@/components/ui/buttons'
-import { HeroCarousel } from '@/components/home/hero-carousel'
+// import { HeroCarousel } from '@/components/home/hero-carousel'
 import type { HeroSlide } from '@/components/home/hero-carousel'
 
 // stand-in photographs (Unsplash licence) until the club supplies its own photos (D21). add or remove a line to change the carousel
-const slides: HeroSlide[] = [
-  { src: '/hero4.jpg', position: 'right bottom' },
-  { src: '/hero3.jpg' },
-  { src: '/hero-students.jpg', position: 'center 40%' },
-  { src: '/hero-image.jpg' },
-]
+// const slides: HeroSlide[] = [
+//   // { src: '/hero4.jpg', position: 'right bottom' },
+//   // { src: '/hero3.jpg' },
+//   { src: '/hero-image.jpg' },
+// ]
 
 export function Hero() {
   return (
-    <section data-hero className='relative flex min-h-[70vh] md:min-h-[85vh] flex-col justify-end sm:justify-initial bg-ink text-paper'>
-      <HeroCarousel slides={slides} />
+    <section data-hero className='relative flex min-h-[70vh] md:min-h-[90vh] flex-col justify-end sm:justify-initial  text-paper bg-[url("/hero-image.jpg")] bg-no-repeat bg-cover'>
+      {/*<HeroCarousel slides={slides} />*/}
       {/*
         the hero overlay is the only gradient allowed (dark, linear; look from reference/screenshots/altermate-hero.png).
         md and up: darkest behind the text on the left, easing off to the right.
@@ -21,7 +20,7 @@ export function Hero() {
       */}
       <div
         aria-hidden
-        className='absolute inset-0 bg-linear-to-t from-ink/40 via-ink/80 to-ink/1 md:bg-linear-to-r md:from-ink/40 md:to-ink/60'
+        className='absolute inset-0 bg-linear-to-t from-ink/40 via-ink/40 to-ink/1 md:bg-linear-to-r md:from-ink/40 md:to-ink/30'
       />
 
       <div className='relative z-10 flex min-h-[83vh] sm:min-h-[80vh] flex-col'>

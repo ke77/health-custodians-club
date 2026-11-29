@@ -19,6 +19,7 @@ export const programmes = [
   'Dentistry',
   'Optometry',
   'Biomedical Science',
+  'Biochemistry',
   'Clinical Psychology',
   'Other health-related',
 ] as const

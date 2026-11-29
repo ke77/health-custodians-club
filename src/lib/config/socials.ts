@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { FaInstagram, FaFacebookF, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6'
+import { FaInstagram, FaFacebookF, FaLinkedinIn, FaWhatsapp, FaX } from 'react-icons/fa6'
 import { contactDetails } from '@/lib/config/contact'
 import type { SocialPlatform } from '@/lib/config/contact'
 
@@ -9,6 +9,7 @@ export const socialMeta: Record<SocialPlatform, { label: string; Icon: Component
   facebook: { label: 'Facebook', Icon: FaFacebookF },
   linkedin: { label: 'LinkedIn', Icon: FaLinkedinIn },
   whatsapp: { label: 'WhatsApp', Icon: FaWhatsapp },
+  X: { label: 'X', Icon: FaX },
 }
 
 export type SocialIcon = { label: string; href: string; Icon: ComponentType<{ className?: string }> }

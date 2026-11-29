@@ -607,6 +607,7 @@ export type Database = {
         | "Dentistry"
         | "Optometry"
         | "Biomedical Science"
+        | "Biochemistry"
         | "Clinical Psychology"
         | "Other health-related"
       region:

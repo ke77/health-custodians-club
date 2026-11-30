@@ -5,7 +5,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
 import { NotesField } from '@/components/admin/applications/notes-field'
 import { StatusSelect } from '@/components/admin/applications/status-select'
 import { CopyButton } from '@/components/admin/copy-button'
-import { applicationSections, gradeOf, institutionOf, programmeOf } from '@/lib/admin/application-display'
+import { academicRequirementOf, applicationSections, institutionOf, programmeOf } from '@/lib/admin/application-display'
 import { requireAdmin } from '@/lib/auth/admin'
 import { getApplication, neighbours } from '@/lib/data/admin/applications'
 import { cn } from '@/lib/utils/cn'
@@ -43,7 +43,6 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
   const a = application
   const qs = filtersToQuery(filters)
   const withFilters = (path: string) => `${path}${qs ? `?${qs}` : ''}`
-  const grade = gradeOf(a)
 
   return (
     <article>
@@ -111,8 +110,8 @@ export default async function ApplicationPage({ params, searchParams }: Props) {
             <Fact label='Committed'>
               {a.committed ? 'Yes' : <span className='font-medium'>No</span>}
             </Fact>
-            <Fact label={grade.scale} mono>
-              {grade.value}
+            <Fact label='Academic requirement'>
+              {academicRequirementOf(a)}
             </Fact>
             <div className='col-span-2 flex flex-col gap-1'>
               <dt className='font-mono text-label uppercase text-muted'>Student ID</dt>

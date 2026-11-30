@@ -157,12 +157,15 @@ export default function StyleguidePage() {
       <Block title='Form controls'>
         <div className='grid gap-6 md:max-w-[var(--container-prose)]'>
           <Input id='sg-name' label='Full name' placeholder='Ama Mensah' />
-          <Input
-            id='sg-cgpa'
-            label='Current CGPA'
-            hint='Minimum 2.50 on a 4.00 scale.'
-            defaultValue='1.9'
-            error='CGPA must be at least 2.50.'
+          <Select
+            id='sg-academic-requirement'
+            label='Does your CGPA / CWA meet your programme’s minimum?'
+            hint='Choose whether your result is at or above the minimum, or below it.'
+            placeholder='Choose an answer'
+            options={[
+              { value: 'yes', label: 'At or above the requirement' },
+              { value: 'no', label: 'Below the requirement' },
+            ]}
           />
           <Select
             id='sg-level'
@@ -226,7 +229,7 @@ export default function StyleguidePage() {
               {
                 question: 'Who can apply?',
                 answer:
-                  'Tertiary students in the health sciences at Level 200 and above, with a minimum CGPA of 2.50.',
+                  'Tertiary students in the health sciences at Level 200 and above, meeting the academic minimum for their programme.',
               },
               {
                 question: 'What is the time commitment?',

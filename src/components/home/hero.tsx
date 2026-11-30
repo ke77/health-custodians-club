@@ -11,7 +11,7 @@ import type { HeroSlide } from '@/components/home/hero-carousel'
 
 export function Hero() {
   return (
-    <section data-hero className='relative flex min-h-[70vh] md:min-h-[90vh] flex-col justify-end sm:justify-initial  text-paper bg-[url("/hero-image.jpg")] bg-no-repeat bg-cover'>
+    <section data-hero className='relative flex min-h-[70vh] md:min-h-[90vh] flex-col justify-end sm:justify-initial  text-paper bg-[url("/hero-image2.jpg")] bg-no-repeat bg-cover'>
       {/*<HeroCarousel slides={slides} />*/}
       {/*
         the hero overlay is the only gradient allowed (dark, linear; look from reference/screenshots/altermate-hero.png).

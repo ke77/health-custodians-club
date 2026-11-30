@@ -1,7 +1,7 @@
 'use client'
 
 import { useWatch } from 'react-hook-form'
-import { genders, gradeScaleOf, hoursOptions, leadershipOptions, proficiencies } from '@/lib/config/application'
+import { genders, hoursOptions, leadershipOptions, proficiencies } from '@/lib/config/application'
 import type { ApplicationFormValues } from '@/lib/validation/application'
 import type { StepMeta } from '@/components/membership/apply/form-progress'
 
@@ -27,7 +27,15 @@ function sections(v: ApplicationFormValues): Row[][] {
       { label: 'Programme', value: v.programme === 'Other health-related' ? v.programmeOther : v.programme },
       { label: 'Level', value: v.level ? `Level ${v.level}` : '' },
       { label: 'Student ID', value: v.studentId },
-      { label: gradeScaleOf(v.grade) === 'cwa' ? 'CWA' : 'CGPA', value: v.grade },
+      {
+        label: 'Academic requirement',
+        value:
+          v.academicRequirementMet === 'yes'
+            ? 'At or above the requirement'
+            : v.academicRequirementMet === 'no'
+              ? 'Below the requirement'
+              : '',
+      },
     ],
     [
       { label: 'Home region', value: v.homeRegion },

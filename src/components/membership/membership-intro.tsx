@@ -1,6 +1,10 @@
 import { Button } from '@/components/ui/buttons'
 import { Reveal } from '@/components/ui/reveal'
-import { minimumCgpa, minimumCwa, programmes } from '@/lib/config/application'
+import {
+  medicinePharmacyAcademicRequirement,
+  programmes,
+  standardAcademicRequirement,
+} from '@/lib/config/application'
 
 const listed = programmes.filter((p) => p !== 'Other health-related')
 
@@ -27,8 +31,11 @@ export function MembershipIntro() {
           <h2 className='font-body font-bold text-lg md:text-2xl text-muted'>Eligibility</h2>
           <div className='mt-4 md:mt-3 flex flex-col gap-4 font-body text-base md:text-xl text-ink/80 leading-[1.7]'>
             <p>
-              Membership is open to tertiary students in the health sciences who are in Level 200 or above, with a
-              CGPA of at least {minimumCgpa.toFixed(2)} on a 4.00 scale, or a {minimumCwa.toFixed(2)} CWA if your institution uses one.
+              Membership is open to tertiary students in the health sciences who are in Level 200 or above.
+              Applicants must have a minimum CGPA of {standardAcademicRequirement.cgpa.toFixed(2)}/4.00 or CWA of{' '}
+              {standardAcademicRequirement.cwa.toFixed(2)} for programmes other than Medicine and Pharmacy, and{' '}
+              {medicinePharmacyAcademicRequirement.cgpa.toFixed(2)}/4.00 CGPA or{' '}
+              {medicinePharmacyAcademicRequirement.cwa.toFixed(2)} CWA for Medicine and Pharmacy.
             </p>
             <p>
               Health professionals cannot apply for membership at this stage, but are welcome as mentors and

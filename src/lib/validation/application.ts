@@ -8,8 +8,6 @@ import {
   languages,
   leadershipOptions,
   levels,
-  gradeScaleOf,
-  minimumCgpa,
   programmes,
   regionNames,
   skillOptions,
@@ -93,19 +91,10 @@ export const academicSchema = z
     programme: z.enum(programmes, 'Choose your programme.'),
     programmeOther: z.string().trim(),
     studentId: z.string().trim().min(3, 'Enter your student ID number.').max(40, 'That ID looks too long.'),
-    // CGPA or CWA, whichever the institution uses (see gradeScaleOf)
-    grade: z
-      .string()
-      .trim()
-      .min(1, 'Enter your CGPA or CWA.')
-      .refine(
-        (v) => /^\d{1,3}(\.\d{1,2})?$/.test(v) && gradeScaleOf(v) !== null,
-        'Enter a CGPA out of 4.00 (for example 3.25) or a CWA out of 100 (for example 68.5).',
-      )
-      .refine(
-        (v) => gradeScaleOf(v) !== 'cgpa' || Number(v) >= minimumCgpa,
-        `The minimum CGPA is ${minimumCgpa.toFixed(2)}.`,
-      ),
+    academicRequirementMet: z.enum(
+      ['yes', 'no'],
+      'Choose whether your CGPA or CWA meets the minimum for your programme.',
+    ),
   })
   .superRefine((v, ctx) => {
     if (v.institution === 'Other' && v.institutionOther.length < 2) {
@@ -194,7 +183,7 @@ export type ApplicationFormValues = {
   programme: string
   programmeOther: string
   studentId: string
-  grade: string
+  academicRequirementMet: string
   homeRegion: string
   currentRegion: string
   languages: { language: string; level: string }[]
@@ -229,7 +218,7 @@ export const emptyApplication: ApplicationFormValues = {
   programme: '',
   programmeOther: '',
   studentId: '',
-  grade: '',
+  academicRequirementMet: '',
   homeRegion: '',
   currentRegion: '',
   languages: [],

@@ -14,11 +14,8 @@ export const institutionOf = (a: Pick<Application, 'institution' | 'institution_
 export const programmeOf = (a: Pick<Application, 'programme' | 'programme_other'>) =>
   a.programme === 'Other health-related' && a.programme_other ? a.programme_other : a.programme
 
-export function gradeOf(a: Pick<Application, 'cgpa' | 'cwa'>) {
-  if (a.cgpa !== null) return { scale: 'CGPA', value: Number(a.cgpa).toFixed(2) }
-  if (a.cwa !== null) return { scale: 'CWA', value: Number(a.cwa).toFixed(2) }
-  return { scale: 'CGPA', value: '' }
-}
+export const academicRequirementOf = (a: Pick<Application, 'academic_requirement_met'>) =>
+  a.academic_requirement_met ? 'At or above the requirement' : 'Below the requirement'
 
 type Language = { language: string; level: string }
 
@@ -50,7 +47,6 @@ export type DetailRow = { label: string; value: string; long?: boolean; mono?: b
 
 // every answer, grouped the way the applicant met the questions (the form's step titles)
 export function applicationSections(a: Application): { title: string; rows: DetailRow[] }[] {
-  const grade = gradeOf(a)
   return [
     {
       title: 'About you',
@@ -70,7 +66,7 @@ export function applicationSections(a: Application): { title: string; rows: Deta
         { label: 'Programme', value: programmeOf(a) },
         { label: 'Level', value: `Level ${a.level}` },
         { label: 'Student ID', value: a.student_id, mono: true },
-        { label: grade.scale, value: grade.value, mono: true },
+        { label: 'Academic requirement', value: academicRequirementOf(a) },
       ],
     },
     {

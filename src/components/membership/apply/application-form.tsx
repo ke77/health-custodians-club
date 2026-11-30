@@ -22,6 +22,7 @@ import {
 } from '@/components/membership/apply/steps'
 import { ReviewSummary } from '@/components/membership/apply/review'
 import { submitApplication } from '@/lib/actions/submit-application'
+import { academicRequirementFor } from '@/lib/config/application'
 import { easeOut, formStep } from '@/lib/config/motion'
 import { emptyApplication, stepSchemas } from '@/lib/validation/application'
 import type { ApplicationFormValues } from '@/lib/validation/application'
@@ -42,14 +43,49 @@ const steps: readonly StepMeta[] = [
   { title: 'Review and submit', description: 'Check your answers, then confirm and submit.' },
 ]
 
-const DRAFT_KEY = 'hcc-application-draft-v1'
+const DRAFT_KEY = 'hcc-application-draft-v2'
+const LEGACY_DRAFT_KEY = 'hcc-application-draft-v1'
 
 type Draft = { values: ApplicationFormValues; step: number; reached: number }
+type LegacyDraft = {
+  values: Omit<ApplicationFormValues, 'academicRequirementMet'> & { grade: string }
+  step: number
+  reached: number
+}
+
+function legacyAcademicAnswer(grade: string, programme: string) {
+  const score = Number(grade)
+  const requirement = academicRequirementFor(programme)
+
+  if (!grade.trim() || Number.isNaN(score)) return ''
+  if (score >= 0 && score <= 4) return score >= requirement.cgpa ? 'yes' : 'no'
+  if (score >= 10 && score <= 100) return score >= requirement.cwa ? 'yes' : 'no'
+  return ''
+}
 
 function readDraft(): Draft | null {
   try {
     const raw = window.localStorage.getItem(DRAFT_KEY)
-    return raw ? (JSON.parse(raw) as Draft) : null
+    if (raw) return JSON.parse(raw) as Draft
+
+    const legacyRaw = window.localStorage.getItem(LEGACY_DRAFT_KEY)
+    if (!legacyRaw) return null
+
+    const legacy = JSON.parse(legacyRaw) as LegacyDraft
+    const { grade, ...values } = legacy.values
+    const migrated: Draft = {
+      ...legacy,
+      values: {
+        ...emptyApplication,
+        ...values,
+        academicRequirementMet: legacyAcademicAnswer(grade, values.programme),
+        website: '',
+      },
+    }
+
+    window.localStorage.setItem(DRAFT_KEY, JSON.stringify(migrated))
+    window.localStorage.removeItem(LEGACY_DRAFT_KEY)
+    return migrated
   } catch {
     return null
   }

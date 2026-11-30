@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ApplicationFormLoader } from '@/components/membership/apply/application-form-loader'
 import { ClosedState } from '@/components/membership/apply/closed-state'
-import { minimumCgpa, minimumCwa } from '@/lib/config/application'
+import {
+  medicinePharmacyAcademicRequirement,
+  standardAcademicRequirement,
+} from '@/lib/config/application'
 import { getSettings } from '@/lib/data/settings'
 
 export const metadata: Metadata = {
@@ -29,8 +32,9 @@ export default async function ApplyPage() {
                   stop and come back to them.
                 </p>
                 <p className='font-body text-small md:text-base text-muted'>
-                  For tertiary students in the health sciences, Level 200 and above, with a CGPA of at least{' '}
-                  {minimumCgpa.toFixed(2)} (or a {minimumCwa.toFixed(2)} CWA, where your institution uses one).{' '}
+                  Minimum: {standardAcademicRequirement.cgpa.toFixed(2)}/4.00 CGPA or {standardAcademicRequirement.cwa.toFixed(2)}{' '}
+                  CWA for programmes other than Medicine and Pharmacy; {medicinePharmacyAcademicRequirement.cgpa.toFixed(2)}/4.00 CGPA or{' '}
+                  {medicinePharmacyAcademicRequirement.cwa.toFixed(2)} CWA for Medicine and Pharmacy.{' '}
                   <Link
                     href='/membership#eligibility'
                     className='font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink'

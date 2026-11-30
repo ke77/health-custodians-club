@@ -3,7 +3,7 @@ import { Image as ImageIcon } from 'lucide-react'
 import { Reveal } from '@/components/ui/reveal'
 
 // set to a file in public/ once the club supplies a group photo; until then the placeholder frame shows
-const PHOTO_SRC: string | null = null
+const PHOTO_SRC: string | null = '/our-mission.jpg';
 
 export function AboutIntro() {
   return (
@@ -37,7 +37,7 @@ export function AboutIntro() {
         <div className='relative mt-14 sm:mt-20'>
           <div aria-hidden className='absolute inset-x-0 top-1/2 bottom-0 bg-cream/20' />
           <div className='container-site relative'>
-            <Reveal className='relative aspect-[4/3] overflow-hidden rounded-3xl border border-rule bg-paper md:shadow-image sm:aspect-[21/9]'>
+            <Reveal className='relative aspect-[4/3] overflow-hidden rounded-3xl bg-paper md:shadow-image sm:aspect-[18/9]'>
               {PHOTO_SRC ? (
                 <Image
                   src={PHOTO_SRC}

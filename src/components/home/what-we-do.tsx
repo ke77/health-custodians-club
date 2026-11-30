@@ -1,6 +1,7 @@
 import { Image as ImageIcon } from 'lucide-react'
 import { Button } from '@/components/ui/buttons'
 import { Reveal } from '@/components/ui/reveal'
+import Image from 'next/image';
 
 export function WhatWeDo() {
   return (
@@ -14,7 +15,7 @@ export function WhatWeDo() {
             Health Custodians Club equips health science students with practical skills in communication, leadership, languages and research. We empower members to understand community health challenges and promote health education in simple terms across schools, markets, and rural communities.
           </p>
           <div className='mt-8 md:mt-10'>
-            <Button href='#' variant='link' arrow>
+            <Button href='/about' variant='link' arrow>
               More about HCC
             </Button>
           </div>
@@ -28,10 +29,13 @@ export function WhatWeDo() {
         </Reveal> */}
 
         <Reveal index={1} className='flex aspect-[3/2] flex-col items-center justify-center gap-3 rounded-md'>
-          <ImageIcon className='size-10 text-muted' aria-hidden />
-          <span className='font-mono text-label uppercase text-muted'>
-            Photo to come
-          </span>
+          <Image
+            src='/more-about-hcc.jpg'
+            alt='People at an outdoor market'
+            fill
+            sizes='(min-width: 1024px) 40vw, 88vw'
+            className='object-cover'
+          />
         </Reveal>
       </div>
     </section>

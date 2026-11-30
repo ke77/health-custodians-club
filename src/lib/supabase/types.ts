@@ -50,6 +50,7 @@ export type Database = {
           answer_health_gap: string
           answer_motivation: string
           answer_skills: string
+          academic_requirement_met: boolean
           cgpa: number | null
   
           cohort: string
@@ -93,6 +94,7 @@ export type Database = {
           answer_health_gap: string
           answer_motivation: string
           answer_skills: string
+          academic_requirement_met: boolean
           cgpa?: number | null
           cohort: string
           committed: boolean
@@ -135,6 +137,7 @@ export type Database = {
           answer_health_gap?: string
           answer_motivation?: string
           answer_skills?: string
+          academic_requirement_met?: boolean
           cgpa?: number | null
           cohort?: string
           committed?: boolean

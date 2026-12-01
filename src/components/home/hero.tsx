@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Button } from '@/components/ui/buttons'
 // import { HeroCarousel } from '@/components/home/hero-carousel'
 import type { HeroSlide } from '@/components/home/hero-carousel'
@@ -11,19 +12,24 @@ import type { HeroSlide } from '@/components/home/hero-carousel'
 
 export function Hero() {
   return (
-    <section data-hero className='relative flex min-h-[70vh] md:min-h-[90vh] flex-col justify-end sm:justify-initial  text-paper bg-[url("/hero-image2.jpg")] bg-no-repeat bg-cover'>
+    <section data-hero className='relative text-paper'>
+      <Image
+        src='/hero-image.jpg'
+        alt=''
+        fill
+        priority
+        sizes='100vw'
+        className='object-cover object-center'
+      />
       {/*<HeroCarousel slides={slides} />*/}
       {/*
         the hero overlay is the only gradient allowed (dark, linear; look from reference/screenshots/altermate-hero.png).
         md and up: darkest behind the text on the left, easing off to the right.
         phones: the text sits low and spans the width, so the dark end is at the bottom instead
       */}
-      <div
-        aria-hidden
-        className='absolute inset-0 bg-linear-to-t from-ink/40 via-ink/40 to-ink/1 md:bg-linear-to-r md:from-ink/40 md:to-ink/30'
-      />
+      <div aria-hidden className='absolute inset-0 bg-linear-to-t from-ink/40 via-ink/40 to-ink/1 md:bg-linear-to-r md:from-ink/40 md:to-ink/30' />
 
-      <div className='relative z-10 flex min-h-[83vh] sm:min-h-[80vh] flex-col'>
+      <div className='relative z-10 flex min-h-svh flex-col md:min-h-[90vh]'>
         <div className='container-site flex flex-1 flex-col justify-end pt-10 pb-16 sm:pb-24'>
           <h1 className='max-w-[21ch] font-display text-display text-paper'>
             Most illness starts long before the hospital.

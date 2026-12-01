@@ -28,7 +28,7 @@ export function WhatWeDo() {
           </span>
         </Reveal> */}
 
-        <Reveal index={1} className='flex aspect-[3/2] flex-col items-center justify-center gap-3 rounded-md'>
+        <Reveal index={1} className='relative flex aspect-[3/2] flex-col items-center justify-center gap-3 overflow-hidden rounded-md'>
           <Image
             src='/more-about-hcc.jpg'
             alt='People at an outdoor market'

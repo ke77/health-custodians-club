@@ -36,7 +36,7 @@ export const contactDetails: {
   socials: [
     { platform: 'instagram', href: 'https://www.instagram.com/healthcustodians?bqrl=MWlreGd0dWt1aDhyMw==' },
     { platform: 'facebook', href: 'https://www.facebook.com/profile.php?id=61595860658083' },
-    { platform: 'linkedin', href: '#' },
+    { platform: 'linkedin', href: 'https://linkedin.com/company/health-custodians-club/about/?viewAsMember=true' },
     { platform: 'whatsapp', href: 'https://wa.me/233505721488' },
     { platform: 'X', href: 'https://x.com/HealthCustclub' },
   ],

@@ -29,7 +29,7 @@ export function Hero() {
       */}
       <div aria-hidden className='absolute inset-0 bg-linear-to-t from-ink/40 via-ink/40 to-ink/1 md:bg-linear-to-r md:from-ink/40 md:to-ink/30' />
 
-      <div className='relative z-10 flex min-h-svh flex-col md:min-h-[90vh]'>
+      <div className='relative z-10 flex min-h-[90svh] flex-col md:min-h-[90vh]'>
         <div className='container-site flex flex-1 flex-col justify-end pt-10 pb-16 sm:pb-24'>
           <h1 className='max-w-[21ch] font-display text-display text-paper'>
             Most illness starts long before the hospital.
